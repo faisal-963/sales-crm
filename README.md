@@ -209,4 +209,4 @@ The suite runs on in-memory SQLite; GitHub Actions also runs it on MySQL 8. The 
 
 ## License
 
-MIT
+[MIT](LICENSE). The IBM Plex fonts in `resources/fonts` have their own license, in the same folder.
