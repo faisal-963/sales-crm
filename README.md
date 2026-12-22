@@ -2,7 +2,7 @@
 
 A CRM that fits any line of work: clients, a drag-and-drop pipeline, follow-ups, and quotes whose discounts go through an approval process. Stages, types and fields are set up on screen, not in code. Laravel 13 REST API with a Vue 3 single-page app, in English and Arabic.
 
-Built by **Faisal Al-Atasi**, a backend developer who builds business systems that are accurate, fast and easy to use. All people, companies and figures in the demo are fictional.
+Built by **Faisal Al-Atasi**, a software engineer who builds ERP and business systems that are accurate, fast and easy to use. All people, companies and figures in the demo are fictional.
 
 **Stack:** PHP 8.4, Laravel 13, Sanctum, Vue 3 + Vue Router + Tailwind CSS (Vite), mPDF, PHPUnit 12, SQLite or MySQL 8, Docker, GitHub Actions.
 
