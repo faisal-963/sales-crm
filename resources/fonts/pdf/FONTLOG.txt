@@ -1,0 +1,9 @@
+CRM Document (Regular, Bold)
+
+The fonts of the quote PDF. mPDF needs TrueType files and handles mixed text best when one font covers
+both scripts, so these merge IBM Plex Sans Arabic (letters and joining rules) with the Latin letters,
+digits and punctuation of IBM Plex Sans, plus empty glyphs for the invisible direction marks. The outlines
+are unchanged. The licence does not allow a changed font to keep the name "Plex", hence the new name.
+
+Source: the npm packages @fontsource/ibm-plex-sans-arabic 5.3.1 and @fontsource/ibm-plex-sans 5.3.1.
+Copyright 2017, 2019 IBM Corp. SIL Open Font License 1.1, see ../LICENSE.txt.
