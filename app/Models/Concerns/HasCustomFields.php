@@ -30,7 +30,9 @@ trait HasCustomFields
     public function scopeOrWhereCustom(Builder $query, string $term): void
     {
         foreach (app(Setup::class)->fields(self::ENTITY)->whereIn('type', ['text', 'number']) as $field) {
-            $query->orWhere("custom->{$field->key}", 'like', "%{$term}%");
+            // MySQL compares text inside JSON case-sensitively, so both sides are lowered.
+            $column = $query->getQuery()->getGrammar()->wrap("custom->{$field->key}");
+            $query->orWhereRaw("lower({$column}) like lower(?)", ["%{$term}%"]);
         }
     }
 }

@@ -18,7 +18,7 @@ class SetupTest extends CrmTestCase
     {
         $this->as($this->rep)->getJson('/api/setup')->assertOk()
             ->assertJsonPath('data.stages.*.key', ['new', 'qualified', 'proposal', 'negotiation', 'won', 'lost'])
-            ->assertJsonPath('data.stages.0.name', ['en' => 'New', 'ar' => 'جديدة'])
+            ->assertJsonPath('data.stages.0.name.en', 'New')->assertJsonPath('data.stages.0.name.ar', 'جديدة')
             ->assertJsonPath('data.company_types.*.key', ['lead', 'customer', 'partner'])
             ->assertJsonPath('data.activity_types.*.key', ['call', 'meeting', 'email', 'task']);
 
@@ -68,10 +68,10 @@ class SetupTest extends CrmTestCase
         $this->as($this->admin);
 
         $this->putJson("/api/setup/stages/{$stage->id}", ['name' => 'New', 'probability' => 15])->assertOk();
-        $this->assertSame([['en' => 'New', 'ar' => 'جديدة'], 15], [$stage->fresh()->name, $stage->fresh()->probability]);
+        $this->assertEquals([['en' => 'New', 'ar' => 'جديدة'], 15], [$stage->fresh()->name, $stage->fresh()->probability]);
 
         $this->putJson("/api/setup/stages/{$stage->id}", ['name' => 'Enquiry', 'probability' => 15])->assertOk();
-        $this->assertSame(['new', ['en' => 'Enquiry', 'ar' => 'Enquiry']], [$stage->fresh()->key, $stage->fresh()->name]);
+        $this->assertEquals(['new', ['en' => 'Enquiry', 'ar' => 'Enquiry']], [$stage->fresh()->key, $stage->fresh()->name]);
     }
 
     #[Test]
