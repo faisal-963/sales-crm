@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "faisal-963/sales-crm",
     "type": "project",
-    "description": "Sales CRM: pipeline, follow-ups and quotes with discount approvals (Laravel API and Vue 3).",
+    "description": "Sales CRM: pipeline, follow-ups and quotes with discount approvals (Laravel API and Vue.js).",
     "keywords": [
         "laravel",
         "vue",
@@ -10,7 +10,7 @@
         "sales",
         "quotes"
     ],
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
         "php": "^8.4",
         "laravel/framework": "^13.17",
