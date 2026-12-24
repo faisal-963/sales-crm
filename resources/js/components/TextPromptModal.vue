@@ -18,6 +18,7 @@ const props = defineProps({
     name: { type: String, required: true },
     confirmLabel: String,
     optional: Boolean,
+    suggestions: { type: Array, default: () => [] }, // texts to pick with one press
     action: { type: Function, required: true },
 });
 const emit = defineEmits(['close', 'done']);
@@ -44,6 +45,9 @@ async function submit() {
             <FormField :label="label" :name="name" :errors="form.errors" :optional="optional">
                 <textarea v-model="form.fields.text" rows="3" class="input" :required="!optional" @keydown.ctrl.enter="$event.target.form.requestSubmit()"></textarea>
             </FormField>
+            <div v-if="suggestions.length" class="flex flex-wrap gap-2">
+                <button v-for="text in suggestions" :key="text" type="button" class="border border-line px-2.5 py-1 text-sm hover:border-act hover:text-act" @click="form.fields.text = text">{{ text }}</button>
+            </div>
             <FormActions :saving="form.saving" :label="confirmLabel" @cancel="emit('close')" />
         </form>
     </Modal>

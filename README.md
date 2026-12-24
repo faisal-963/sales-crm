@@ -13,6 +13,12 @@ Built by **Faisal Al-Atasi**, a software engineer who builds ERP and business sy
 | ![Dashboard](docs/screenshots/dashboard.jpg) | ![Quote](docs/screenshots/quote.jpg) |
 | **A deal with its history** | **Follow-ups** |
 | ![Deal](docs/screenshots/deal.jpg) | ![Activities](docs/screenshots/activities.jpg) |
+| **Targets, person by person** | **Forecast against the target** |
+| ![Targets](docs/screenshots/targets.jpg) | ![Forecast](docs/screenshots/forecast.jpg) |
+| **Where deals get stuck** | **Why deals are lost** |
+| ![Time per stage](docs/screenshots/stage-times.jpg) | ![Lost deals](docs/screenshots/losses.jpg) |
+| **Best clients and products** | **Importing clients** |
+| ![Best clients and products](docs/screenshots/best.jpg) | ![Client import](docs/screenshots/client-import.jpg) |
 
 **Made to fit: start from a line of work, then change any detail**
 
@@ -45,7 +51,9 @@ Built by **Faisal Al-Atasi**, a software engineer who builds ERP and business sy
 - **Follow-ups** such as calls, meetings and tasks, sorted into overdue, today and upcoming.
 - **Team visibility:** reps see their own clients, managers see their team, admins see everything.
 - **Handover:** giving a client to another rep moves its open deals and open follow-ups with it. Closed deals stay credited to whoever closed them.
-- **Reports:** weighted forecast, win rate, sales by month and results per person, always limited to what the viewer may see.
+- **Targets** per person and month, with a line that shows how much of the month is over, so everybody sees whether they are on track.
+- **Forecast** of the next six months against the target, **time per stage** with the deals that are slower than usual, **reasons for lost deals**, and the **best clients and products**. Each one can be exported to Excel.
+- **Dashboard and team report:** weighted pipeline, win rate, sales by month and results per person, always limited to what the viewer may see.
 - **Arabic and English**, with full right-to-left layout, light and dark themes, and a quick finder (Ctrl+K). The quote PDF comes in the language of the screen, with properly joined Arabic letters.
 
 ## Fits any line of work
@@ -115,6 +123,7 @@ erDiagram
     stages ||--o{ deals : "key"
     choices ||--o{ companies : "type key"
     choices ||--o{ activities : "type key"
+    users ||--o{ sales_targets : "per month"
 ```
 
 The setup lives in `stages`, `choices`, `custom_fields` and `settings`. Values of extra fields are kept in a JSON column `custom` on companies, contacts and deals.
@@ -123,7 +132,7 @@ The setup lives in `stages`, `choices`, `custom_fields` and `settings`. Values o
 
 ## API
 
-The complete contract, with every field, filter and error, is in [docs/api-contract.md](docs/api-contract.md). In short:
+The complete contract, with every field, filter and error, is in [docs/api-contract.md](docs/api-contract.md), and the map of the code in [docs/architecture.md](docs/architecture.md). In short:
 
 | Area | Endpoints |
 |---|---|
@@ -133,7 +142,8 @@ The complete contract, with every field, filter and error, is in [docs/api-contr
 | Deals | the same on `/deals`, plus `GET /deals/board` and `POST /deals/{id}/move` |
 | Activities | the same on `/activities`, plus `/counts`, `/{id}/complete` and `/{id}/reopen` |
 | Quotes | the same on `/quotes`, plus `submit`, `approve`, `reject`, `send`, `accept`, `decline` and `pdf` |
-| Reports | `GET /reports/dashboard`, `GET /reports/team` |
+| Reports | `GET /reports/dashboard`, `/reports/team`, `/reports/forecast`, `/reports/stage-times`, `/reports/losses`, `/reports/best` |
+| Targets | `GET /targets?month=`; managers: `PUT /targets` |
 | Users | `GET /users/assignable`; admins: `GET`, `POST /users`, `PATCH`, `DELETE /users/{id}` |
 | Setup | `GET /setup`; admins: `POST`, `PUT`, `DELETE` on `/setup/stages`, `/setup/choices` and `/setup/fields`, plus `/setup/business` and `/setup/templates/{key}` |
 

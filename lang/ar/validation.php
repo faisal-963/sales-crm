@@ -103,6 +103,8 @@ return [
         'discount_rep' => 'حد المندوب',
         'discount_manager' => 'حد المدير',
         'items' => 'البنود',
+        'targets.*.amount' => 'الهدف',
+        'month' => 'الشهر',
         'items.*.description' => 'البيان',
         'items.*.quantity' => 'الكمية',
         'items.*.unit_price' => 'سعر الوحدة',

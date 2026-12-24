@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Company;
 use App\Models\Deal;
 use App\Models\Product;
+use App\Models\SalesTarget;
 use App\Models\User;
 use App\Services\Deals\DealService;
 use App\Services\Quotes\QuoteService;
@@ -68,18 +69,27 @@ class DatabaseSeeder extends Seeder
         $this->company($admin, 'Bluebird Partners', 'Consulting', 'Istanbul', 'Elif Kaya', 'Partner manager', 'partner');
 
         // Closed over the last months: the dashboard's history.
-        $this->closedDeal($atlas, 'Shop shelving, phase 1', 6200, 150, 118, 'won');
-        $this->closedDeal($north, 'Lobby furniture', 14800, 140, 92, 'won');
+        $this->closedDeal($summit, 'Head office meeting rooms', 0, 172, 146, 'won', items: ['Meeting table, 8 seats' => 6, 'Office desk, 160 cm' => 14, 'Delivery and assembly' => 1]);
+        $this->closedDeal($atlas, 'Shop shelving, phase 1', 0, 150, 118, 'won', items: ['Shelf unit, 5 levels' => 38, 'Delivery and assembly' => 1]);
+        $this->closedDeal($north, 'Lobby furniture', 0, 140, 92, 'won', items: ['Reception desk, curved' => 2, 'Waiting chair' => 20, 'Installation' => 1]);
+        $this->closedDeal($delta, 'Archive room shelving', 5400, 130, 104, 'lost', 'Chose a cheaper supplier');
+        $this->closedDeal($olive, 'Canteen tables', 4100, 120, 99, 'lost', 'No answer any more', from: 'qualified');
+        $this->closedDeal($cedar, 'Boutique hotel terrace', 0, 104, 71, 'won', items: ['Terrace table' => 12, 'Outdoor armchair' => 48, 'Parasol, 3 m' => 6]);
         $this->closedDeal($olive, 'Packing line spare parts', 3900, 95, 66, 'won');
         $this->closedDeal($delta, 'Waiting room refit', 8700, 80, 45, 'lost', 'Chose a cheaper supplier');
         $this->closedDeal($cedar, 'Showroom samples', 2100, 60, 33, 'won');
+        $this->closedDeal($north, 'Conference hall chairs', 9600, 70, 38, 'lost', 'Chose a cheaper supplier', from: 'negotiation');
+        $this->closedDeal($summit, 'Second site cabins', 0, 66, 27, 'won', items: ['Modular office unit' => 2, 'Delivery and assembly' => 2]);
         $this->closedDeal($harbor, 'Warehouse scanners', 11200, 55, 20, 'lost', 'Project postponed to next year');
-        $this->closedDeal($atlas, 'Shop shelving, phase 2', 7400, 40, 6, 'won');
+        $this->closedDeal($atlas, 'Shop shelving, phase 2', 0, 40, 6, 'won', items: ['Shelf unit, 5 levels' => 46, 'Delivery and assembly' => 1]);
+        $this->closedDeal($olive, 'Farm shop counter', 0, 31, 3, 'won', items: ['Reception desk, curved' => 1, 'Shelf unit, 5 levels' => 12]);
+
+        $this->targets([[$rep, 9000], [$rep2, 12000], [$manager, 8000]]);
 
         // Open pipeline.
-        $this->openDeal($cedar, 'Hotel suite furnishing', 18500, 30, ['qualified'], closesIn: 25);
+        $this->openDeal($cedar, 'Hotel suite furnishing', 18500, 58, ['qualified'], closesIn: 25);
         $this->openDeal($atlas, 'Back office desks', 5600, 9, [], closesIn: 40);
-        $clinic = $this->openDeal($delta, 'New branch reception', 12400, 26, ['qualified', 'proposal'], closesIn: 12);
+        $clinic = $this->openDeal($delta, 'New branch reception', 12400, 26, ['qualified', 'proposal'], closesIn: 4);
         $resort = $this->openDeal($north, 'Resort terrace set', 32000, 45, ['qualified', 'proposal', 'negotiation'], closesIn: -4);
         $this->openDeal($olive, 'Cold room upgrade', 9800, 14, ['qualified'], closesIn: 30);
         $this->openDeal($harbor, 'Dispatch office fit-out', 7300, 5, [], closesIn: 50);
@@ -141,17 +151,48 @@ class DatabaseSeeder extends Seeder
         return $deal;
     }
 
-    private function closedDeal(Company $company, string $title, int $value, int $createdDaysAgo, int $closedDaysAgo, string $result, ?string $reason = null): void
+    /**
+     * @param  string  $from  the stage it was won or lost in
+     * @param  array<string, int>  $items  product => quantity: won with an accepted quote, which then sets the value
+     */
+    private function closedDeal(Company $company, string $title, int $value, int $createdDaysAgo, int $closedDaysAgo, string $result, ?string $reason = null, string $from = 'proposal', array $items = []): void
     {
+        $owner = $company->owner;
         $deal = $this->daysAgo($createdDaysAgo, fn () => $this->deals->create($company, [
             'title' => $title,
             'value' => $value * 100,
             'expected_close_date' => today()->addDays($createdDaysAgo - $closedDaysAgo),
-        ], $company->owner));
+        ], $owner));
 
-        $middle = intdiv($createdDaysAgo + $closedDaysAgo, 2);
-        $deal = $this->daysAgo($middle, fn () => $this->deals->move($deal, 'proposal', $company->owner));
-        $this->daysAgo($closedDaysAgo, fn () => $this->deals->move($deal, $result, $company->owner, $reason));
+        $path = array_slice(['qualified', 'proposal', 'negotiation'], 0, array_search($from, ['qualified', 'proposal', 'negotiation'], true) + 1);
+        foreach ($path as $i => $stage) {
+            $daysAgo = $createdDaysAgo - intdiv(($createdDaysAgo - $closedDaysAgo) * ($i + 1), count($path) + 1);
+            $deal = $this->daysAgo($daysAgo, fn () => $this->deals->move($deal, $stage, $owner));
+        }
+
+        if ($items === []) {
+            $this->daysAgo($closedDaysAgo, fn () => $this->deals->move($deal, $result, $owner, $reason));
+
+            return;
+        }
+
+        $lines = array_map(fn (string $name, int $quantity) => [$name, $quantity, self::PRODUCTS[$name]], array_keys($items), $items);
+        $quote = $this->daysAgo($daysAgo, fn () => $this->quotes->send($this->quotes->submit($this->quote($deal, $owner, 0, $lines), $owner), $owner));
+        $this->daysAgo($closedDaysAgo, fn () => $this->quotes->accept($quote, $owner));
+    }
+
+    /**
+     * The same target for every month of the last half year.
+     *
+     * @param  list<array{User, int}>  $people
+     */
+    private function targets(array $people): void
+    {
+        foreach ($people as [$user, $amount]) {
+            foreach (range(0, 5) as $monthsAgo) {
+                SalesTarget::create(['user_id' => $user->id, 'month' => now()->startOfMonth()->subMonths($monthsAgo)->format('Y-m'), 'amount' => $amount * 100]);
+            }
+        }
     }
 
     /** @param  list<array{string, int, int}>  $items  description, quantity, unit price in cents */

@@ -25,6 +25,8 @@ const sections = computed(() => {
         link('/quotes', t('nav.quotes')),
         link('/products', t('nav.products')),
         link('/activities', t('nav.activities'), activityCounts.overdue),
+        link('/targets', t('nav.targets')),
+        link('/reports', t('nav.reports')),
     ];
     const management = [];
     if (auth.leadsTeam) management.push(link('/team', t('nav.team')));

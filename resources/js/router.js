@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { api } from './api';
 import { auth } from './auth';
+import { REPORTS } from './reportTabs';
 import { loadSetup } from './setup';
 import { toast } from './toast';
 import ActivitiesPage from './pages/ActivitiesPage.vue';
@@ -17,6 +18,8 @@ import ProductsPage from './pages/ProductsPage.vue';
 import QuoteEditorPage from './pages/QuoteEditorPage.vue';
 import QuotePage from './pages/QuotePage.vue';
 import QuotesPage from './pages/QuotesPage.vue';
+import ReportsPage from './pages/ReportsPage.vue';
+import TargetsPage from './pages/TargetsPage.vue';
 import TeamPage from './pages/TeamPage.vue';
 import UsersPage from './pages/UsersPage.vue';
 
@@ -48,6 +51,8 @@ const router = createRouter({
         { path: '/quotes/:id(\\d+)', component: QuotePage, props: true, meta: { title: 'titles.quote', menu: '/quotes' } },
         { path: '/quotes/:id(\\d+)/edit', component: QuoteEditorPage, props: true, meta: { title: 'titles.editQuote', menu: '/quotes' } },
         { path: '/products', component: ProductsPage, meta: { title: 'nav.products', menu: '/products' } },
+        { path: '/targets', component: TargetsPage, meta: { title: 'nav.targets', menu: '/targets' } },
+        { path: '/reports', component: ReportsPage, props: (route) => ({ tab: route.query.tab in REPORTS ? route.query.tab : 'forecast' }), meta: { title: 'nav.reports', menu: '/reports' } },
         { path: '/team', component: TeamPage, meta: { title: 'nav.team', menu: '/team', allowed: () => auth.leadsTeam } },
         { path: '/users', component: UsersPage, meta: { title: 'nav.users', menu: '/users', allowed: () => auth.can('manage_users') } },
         {

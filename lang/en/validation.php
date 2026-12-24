@@ -216,6 +216,8 @@ return [
         'seller_details' => 'details',
         'discount_rep' => 'limit for sales reps',
         'discount_manager' => 'limit for managers',
+        'targets.*.amount' => 'target',
+        'month' => 'month',
         'items.*.description' => 'description',
         'items.*.quantity' => 'quantity',
         'items.*.unit_price' => 'unit price',

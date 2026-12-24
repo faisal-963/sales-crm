@@ -114,6 +114,7 @@ async function markLost(reason) {
         :message="losing ? `${isolate(losing.title)} · ${isolate(losing.company.name)}` : ''"
         :label="t('deals.whyLost')"
         name="lost_reason"
+        :suggestions="['price', 'competitor', 'postponed', 'silent', 'fit'].map((reason) => t(`deals.lostReasons.${reason}`))"
         :confirm-label="t('deals.markLost')"
         :action="markLost"
         @close="losing = null"

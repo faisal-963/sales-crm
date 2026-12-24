@@ -127,3 +127,14 @@ An action that does not fit the current status returns 409.
 
 - `GET /reports/dashboard` → `{ data: { open_deals, open_value, weighted_value, won_this_month: { count, value }, win_rate: "62.5"|null, overdue_activities, quotes_awaiting_me, funnel: [{ key, count, value }] (open stages), won_by_month: [{ month: "2026-12", count, value }] (last 6 months, oldest first, zeros included) } }`. Win rate = won ÷ (won + lost) over the last 90 days, null with no closed deals.
 - `GET /reports/team` (manager/admin, reps 403) → `{ data: [{ user: UserRef, open_deals, open_value, won_count, won_value, lost_count, win_rate, overdue_activities }] }`, won/lost over the last 90 days
+- `GET /reports/forecast` → `{ data: { this_month: Progress, months: [{ month, count, value, weighted }] (six, this one first), late, later, undated: { count, value, weighted } } }`. Open deals by the month they should close; `weighted` is the value times the chance of the stage.
+- `GET /reports/losses` → `{ data: { total: { count, value }, won_count, reasons: [{ reason, count, value }], stages: [{ key, count }] } }`, the last year. Reasons that differ only in capitals or a final full stop count as one.
+- `GET /reports/stage-times` → `{ data: { stages: [{ key, average_days: number|null, open_deals }], slow: [{ id, title, company, stage, days, value }] } }`. Slow: more than 1.5 times the average, and more than a week.
+- `GET /reports/best` → `{ data: { total, clients: [{ id, name, count, value }], products: [{ name, quantity, value }] } }`, the last year, ten each. Products come from accepted quotes.
+
+## Targets
+
+- `GET /targets?month=2026-12` → `{ data: { month, month_passed: 0–100, team: Progress, people: [{ user: { id, name }, ...Progress }] } }`, the people you may see
+- `PUT /targets` (manager/admin) `{ month, targets: [{ user_id, amount: "9000.00"|null }] }` → the month again. No amount removes the target.
+
+`Progress = { target: "9000.00"|null, won, percent: number|null }`

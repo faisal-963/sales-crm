@@ -4,6 +4,7 @@ export default {
 
     nav: {
         home: 'Home', pipeline: 'Pipeline', companies: 'Clients', contacts: 'Contacts', quotes: 'Quotes', products: 'Price list', activities: 'Follow-ups',
+        targets: 'Targets', reports: 'Reports',
         management: 'Management', team: 'Team report', users: 'Users', customize: 'Customize', signOut: 'Sign out',
     },
     titles: { login: 'Sign in', deal: 'Deal', company: 'Client', quote: 'Quote', newQuote: 'New quote', editQuote: 'Edit quote', forbidden: 'No access' },
@@ -84,6 +85,7 @@ export default {
         deleteTitle: 'Delete deal?', deleteText: '“{title}” will be removed for good. A deal with quotes cannot be deleted.',
         quotes: 'Quotes', noQuotes: 'No quotes yet. Send the first offer.', noActivities: 'No follow-ups.', plan: 'Nothing planned. Add the next step so this deal does not go quiet.',
         lockedNote: 'A closed deal cannot be edited or deleted, because the sales reports count it. Reopen it to change it.', lockedNoteRep: 'A closed deal cannot be edited or deleted, because the sales reports count it. Your manager can reopen it.',
+        lostReasons: { price: 'Too expensive', competitor: 'Chose a competitor', postponed: 'Postponed', silent: 'No answer any more', fit: 'Not what they need' },
         history: 'Stage history', createdIn: 'Created in', to: 'to',
     },
 
@@ -146,6 +148,24 @@ export default {
         rejectTitle: 'Reject this quote', rejectText: 'It goes back to {name} as a draft, with your reason.', whatToChange: 'What should change?',
     },
 
+    targets: {
+        subtitle: 'What you want to sell this month, and how far you are.', subtitleLead: 'What everybody should sell in a month, and how far they are.',
+        set: 'Set targets', copy: 'Same as last month', saved: 'Targets for {month} saved.', none: 'No target', of: 'of {target}', team: 'All together',
+        reached: 'target reached', onTrack: 'on track', behind: 'behind', paceHint: 'The line shows how much of the month is over: {percent}.',
+    },
+    reports: {
+        subtitle: 'What is coming in, where deals get stuck, and what sells best.', export: 'Export to Excel',
+        tabs: { forecast: 'Forecast', stages: 'Time per stage', losses: 'Lost deals', best: 'Best clients and products' },
+        forecastHint: 'Open deals by the month they should close. The full column is their value, the solid part is the value times the chance to win.',
+        expected: 'Expected this month', expectedNote: 'won plus likely', gap: 'Missing to the target', gapNote: 'after what is likely', late: 'Late', later: 'Later',
+        lateNote: '{deals} should have closed already. Give them a new date, or close them.', undatedNote: '{deals} worth {value} have no expected date and are not in the chart.',
+        stagesHint: 'The average of the last year. A deal is slow when it takes half as long again as usual, and more than a week.',
+        days: { one: '{n} day', other: '{n} days' }, wholeWay: 'From first contact to the end: about {days}.', inStage: 'In this stage for', slow: 'Slower than usual', slowEmpty: 'No open deal is slow. Well done.',
+        lossesHint: 'The last twelve months. A reason that keeps coming back is worth a talk.', lossesEmpty: 'No deal was lost in the last year.', lossesSum: '{deals} lost, worth {value}. In the same time: {won} won.',
+        reason: 'Reason', noReason: 'No reason given', lostIn: 'Lost in stage',
+        bestHint: 'Won deals of the last twelve months: {total} in all.', bestEmpty: 'No deal was won in the last year.', clients: 'Clients', products: 'Products', product: 'Product', productsEmpty: 'No accepted quote yet.',
+        pieces: { one: '{n} sold', other: '{n} sold' },
+    },
     team: {
         subtitle: 'Open deals now, and deals won and lost in the last 90 days.', empty: 'Nobody to report on yet.', person: 'Person', openDeals: 'Open deals', openValue: 'Open value',
         won: 'Won', wonValue: 'Won value', lost: 'Lost', winRate: 'Win rate', overdue: 'Overdue follow-ups',

@@ -163,6 +163,7 @@ function deleted() {
             :title="t('deals.markLost')"
             :label="t('deals.whyLost')"
             name="lost_reason"
+            :suggestions="['price', 'competitor', 'postponed', 'silent', 'fit'].map((reason) => t(`deals.lostReasons.${reason}`))"
             :confirm-label="t('deals.markLost')"
             :action="(reason) => postMove({ stage: 'lost', lost_reason: reason })"
             @close="dialog = ''"
