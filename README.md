@@ -40,6 +40,8 @@ Built by **Faisal Al-Atasi**, a software engineer who builds ERP and business sy
 - **Customize** the sales stages, the types of clients and follow-ups, extra fields, currency and discount limits. Six templates give a quick start.
 - **Pipeline** as a kanban board. Every move is written to the deal's history, a lost deal needs a reason, and a won deal turns a lead into a customer.
 - **Quotes** with line items, discount, tax and a PDF. Discounts above your limit need a manager's approval.
+- **Price list** to pick from while writing a quote. A quote keeps its own copy of the price, and an old quote can be copied into a new one for any deal.
+- **Client import** from a CSV file, with a preview that explains every line and skips clients you already have.
 - **Follow-ups** such as calls, meetings and tasks, sorted into overdue, today and upcoming.
 - **Team visibility:** reps see their own clients, managers see their team, admins see everything.
 - **Handover:** giving a client to another rep moves its open deals and open follow-ups with it. Closed deals stay credited to whoever closed them.
@@ -126,7 +128,8 @@ The complete contract, with every field, filter and error, is in [docs/api-contr
 | Area | Endpoints |
 |---|---|
 | Auth | `POST /login`, `POST /logout`, `GET /me` |
-| Companies, contacts | `GET`, `POST`, `PUT`, `DELETE` on `/companies` and `/contacts` |
+| Companies, contacts | `GET`, `POST`, `PUT`, `DELETE` on `/companies` and `/contacts`, plus `POST /companies/import/preview` and `POST /companies/import` |
+| Price list | `GET /products`; admins: `POST`, `PUT`, `DELETE` |
 | Deals | the same on `/deals`, plus `GET /deals/board` and `POST /deals/{id}/move` |
 | Activities | the same on `/activities`, plus `/counts`, `/{id}/complete` and `/{id}/reopen` |
 | Quotes | the same on `/quotes`, plus `submit`, `approve`, `reject`, `send`, `accept`, `decline` and `pdf` |
@@ -169,6 +172,8 @@ Open <http://localhost:8000> and pick a role on the login page. The password is 
 
 Try this: sign in as `manager@example.com`, open *Quotes → Awaiting my approval* and decide on the 18% discount.
 
+To start again with fresh demo data at any time: `composer demo`. It empties the database first.
+
 ### Docker (MySQL 8)
 
 ```bash
@@ -203,8 +208,7 @@ The suite runs on in-memory SQLite; GitHub Actions also runs it on MySQL 8. The 
 ## Roadmap
 
 - Notifications when a quote needs approval and when an activity is due.
-- Products with price lists for quote items.
-- Import of companies and contacts from CSV, with duplicate detection.
+- Import of contacts from CSV, next to the clients.
 - An API token per integration, limited to reading.
 
 ## License

@@ -219,6 +219,8 @@ return [
         'items.*.description' => 'description',
         'items.*.quantity' => 'quantity',
         'items.*.unit_price' => 'unit price',
+        'unit_price' => 'unit price',
+        'csv' => 'file',
     ],
 
 ];

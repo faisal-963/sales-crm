@@ -3,8 +3,10 @@
 use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CompanyController;
+use App\Http\Controllers\Api\CompanyImportController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\DealController;
+use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\QuoteController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SetupController;
@@ -48,9 +50,22 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         });
     });
 
+    // The price list: everyone picks from it, admins change it.
+    Route::controller(ProductController::class)->prefix('products')->group(function () {
+        Route::get('/', 'index');
+
+        Route::middleware('can:customize')->group(function () {
+            Route::post('/', 'store');
+            Route::put('/{product}', 'update');
+            Route::delete('/{product}', 'destroy');
+        });
+    });
+
     Route::controller(CompanyController::class)->prefix('companies')->group(function () {
         Route::get('/', 'index');
         Route::post('/', 'store');
+        Route::post('/import/preview', [CompanyImportController::class, 'preview']);
+        Route::post('/import', [CompanyImportController::class, 'store']);
         Route::get('/{company}', 'show')->can('access', 'company');
         Route::put('/{company}', 'update')->can('access', 'company');
         Route::delete('/{company}', 'destroy')->can('access', 'company');

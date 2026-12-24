@@ -13,6 +13,7 @@ import DealPage from './pages/DealPage.vue';
 import ForbiddenPage from './pages/ForbiddenPage.vue';
 import LoginPage from './pages/LoginPage.vue';
 import PipelinePage from './pages/PipelinePage.vue';
+import ProductsPage from './pages/ProductsPage.vue';
 import QuoteEditorPage from './pages/QuoteEditorPage.vue';
 import QuotePage from './pages/QuotePage.vue';
 import QuotesPage from './pages/QuotesPage.vue';
@@ -43,9 +44,10 @@ const router = createRouter({
             meta: { title: 'nav.activities', menu: '/activities' },
         },
         { path: '/quotes', component: QuotesPage, props: (route) => ({ tab: route.query.tab }), meta: { title: 'nav.quotes', menu: '/quotes' } },
-        { path: '/quotes/new', component: QuoteEditorPage, props: (route) => ({ dealId: route.query.deal }), meta: { title: 'titles.newQuote', menu: '/quotes' } },
+        { path: '/quotes/new', component: QuoteEditorPage, props: (route) => ({ dealId: route.query.deal, copyOf: route.query.copy }), meta: { title: 'titles.newQuote', menu: '/quotes' } },
         { path: '/quotes/:id(\\d+)', component: QuotePage, props: true, meta: { title: 'titles.quote', menu: '/quotes' } },
         { path: '/quotes/:id(\\d+)/edit', component: QuoteEditorPage, props: true, meta: { title: 'titles.editQuote', menu: '/quotes' } },
+        { path: '/products', component: ProductsPage, meta: { title: 'nav.products', menu: '/products' } },
         { path: '/team', component: TeamPage, meta: { title: 'nav.team', menu: '/team', allowed: () => auth.leadsTeam } },
         { path: '/users', component: UsersPage, meta: { title: 'nav.users', menu: '/users', allowed: () => auth.can('manage_users') } },
         {

@@ -85,6 +85,7 @@ function deleted() {
             <!-- Which buttons appear is decided by the API (quote.can), never by status rules repeated here. -->
             <div class="flex flex-wrap gap-2">
                 <button v-if="quote.can.delete" class="btn-secondary btn-delete" @click="dialog = 'delete'">{{ t('common.delete') }}</button>
+                <RouterLink :to="`/quotes/new?copy=${quote.id}`" class="btn-secondary">{{ t('quotes.copy') }}</RouterLink>
                 <button class="btn-secondary" :disabled="busy" @click="downloadPdf">{{ t('quotes.pdf') }}</button>
                 <RouterLink v-if="quote.can.update" :to="`/quotes/${quote.id}/edit`" class="btn-secondary">{{ t('common.edit') }}</RouterLink>
                 <button v-if="quote.can.submit" class="btn" :disabled="busy" @click="run('submit')">{{ needsApproval ? t('quotes.submitForApproval') : t('quotes.submit') }}</button>

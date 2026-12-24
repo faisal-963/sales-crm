@@ -19,9 +19,10 @@ import Panel from '../components/Panel.vue';
 import QuoteTotals from '../components/QuoteTotals.vue';
 
 /**
- * Create a quote (/quotes/new?deal=5, or without a deal: then you choose one) or edit a draft (/quotes/5/edit).
+ * Create a quote (/quotes/new?deal=5, or without a deal: then you choose one), start one from
+ * an older quote (/quotes/new?copy=5) or edit a draft (/quotes/5/edit).
  */
-const props = defineProps({ id: String, dealId: String });
+const props = defineProps({ id: String, dealId: String, copyOf: String });
 const router = useRouter();
 
 const loading = ref(true);
@@ -29,6 +30,7 @@ const loadError = ref(null);
 const number = ref(''); // of the quote being edited
 const dealTitle = ref('');
 const formElement = ref(null);
+const pickedProduct = ref('');
 
 let nextKey = 1;
 // Each row gets its own key so Vue keeps the right inputs when a row in the middle is removed.
@@ -41,6 +43,7 @@ async function load() {
     loadError.value = null;
     try {
         if (props.id) await loadQuote();
+        else if (props.copyOf) await copyQuote();
         else await prepareNewQuote();
     } catch (e) {
         loadError.value = e;
@@ -66,6 +69,18 @@ async function loadQuote() {
         discount_percent: quote.discount_percent,
         tax_percent: quote.tax_percent,
         valid_until: quote.valid_until ?? '',
+        notes: quote.notes ?? '',
+    });
+}
+
+/** Everything but the deal and the dates: the copy may be for another client, so the deal is chosen again. */
+async function copyQuote() {
+    const quote = (await api.get(`/quotes/${props.copyOf}`)).data;
+    form.reset({
+        items: quote.items.map(newItem),
+        discount_percent: quote.discount_percent,
+        tax_percent: quote.tax_percent,
+        valid_until: toDateInput(daysFromNow(30)),
         notes: quote.notes ?? '',
     });
 }
@@ -96,6 +111,21 @@ async function addItem() {
     form.fields.items.push(newItem());
     await nextTick();
     formElement.value.querySelector('li:last-child input').focus(); // ready to type the next line
+}
+
+/** The field for picking a product: every choice adds a line, or fills the last one while it is still empty. */
+async function findProducts(term) {
+    const { data } = await api.get(`/products${query({ search: term })}`);
+    return data.map((product) => ({ value: product.id, label: product.name, hint: money(product.unit_price), product }));
+}
+
+async function addProduct({ product }) {
+    const item = newItem({ description: product.name, unit_price: product.unit_price });
+    const last = form.fields.items.at(-1);
+    if (last && !last.description && !last.unit_price) form.fields.items.pop();
+    form.fields.items.push(item);
+    await nextTick();
+    pickedProduct.value = ''; // the field is empty again, ready for the next product
 }
 
 function removeItem(index) {
@@ -167,7 +197,10 @@ async function save() {
                         </li>
                     </ul>
                     <p v-if="form.errors.items" class="mt-2 text-sm text-danger" role="alert">{{ form.errors.items[0] }}</p>
-                    <button type="button" class="btn-secondary btn-small mt-4" @click="addItem">{{ t('quotes.addItem') }}</button>
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                        <RecordPicker v-model="pickedProduct" :search="findProducts" :placeholder="t('quotes.addProduct')" :aria-label="t('quotes.addProduct')" class="w-72!" @choose="addProduct" />
+                        <button type="button" class="btn-secondary btn-small" @click="addItem">{{ t('quotes.addItem') }}</button>
+                    </div>
                 </Panel>
 
                 <Panel>

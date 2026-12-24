@@ -11,6 +11,7 @@ import { toast } from '../toast';
 import { useList } from '../composables/useList';
 import { useNewForm } from '../composables/useNewForm';
 import CompanyFormModal from '../components/CompanyFormModal.vue';
+import CompanyImportModal from '../components/CompanyImportModal.vue';
 import ConfirmDialog from '../components/ConfirmDialog.vue';
 import ListTable from '../components/ListTable.vue';
 import OwnerSelect from '../components/OwnerSelect.vue';
@@ -27,6 +28,7 @@ const ownerId = ref('');
 const list = useList('/companies', () => ({ search: search.value, type: type.value, owner_id: ownerId.value }));
 
 const creating = useNewForm();
+const importing = ref(false);
 const editing = ref(null);
 const deleting = ref(null);
 
@@ -38,7 +40,10 @@ function deleted() {
 
 <template>
     <PageHeader :title="t('nav.companies')" :subtitle="auth.leadsTeam ? t('companies.subtitleLead') : t('companies.subtitle')">
-        <button class="btn" @click="creating = true">{{ t('companies.new') }}</button>
+        <div class="flex flex-wrap gap-2">
+            <button class="btn-secondary" @click="importing = true">{{ t('import.title') }}</button>
+            <button class="btn" @click="creating = true">{{ t('companies.new') }}</button>
+        </div>
     </PageHeader>
 
     <Panel>
@@ -82,6 +87,7 @@ function deleted() {
 
     <!-- A new company opens right away: the next step is adding its contacts or first deal. -->
     <CompanyFormModal :open="creating" @close="creating = false" @saved="(company) => router.push(`/companies/${company.id}`)" />
+    <CompanyImportModal :open="importing" @close="importing = false" @saved="list.load" />
     <CompanyFormModal :open="Boolean(editing)" :company="editing" @close="editing = null" @saved="list.load" />
     <ConfirmDialog
         :open="Boolean(deleting)"

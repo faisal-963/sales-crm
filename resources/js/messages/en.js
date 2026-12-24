@@ -3,7 +3,7 @@ export default {
     app: { name: 'Sales CRM', about: 'Clients, deals, quotes and follow-ups in one place.' },
 
     nav: {
-        home: 'Home', pipeline: 'Pipeline', companies: 'Clients', contacts: 'Contacts', quotes: 'Quotes', activities: 'Follow-ups',
+        home: 'Home', pipeline: 'Pipeline', companies: 'Clients', contacts: 'Contacts', quotes: 'Quotes', products: 'Price list', activities: 'Follow-ups',
         management: 'Management', team: 'Team report', users: 'Users', customize: 'Customize', signOut: 'Sign out',
     },
     titles: { login: 'Sign in', deal: 'Deal', company: 'Client', quote: 'Quote', newQuote: 'New quote', editQuote: 'Edit quote', forbidden: 'No access' },
@@ -39,11 +39,12 @@ export default {
         load: {
             page: 'Could not load this page', numbers: 'Could not load the numbers', activities: 'Could not load the follow-ups', companies: 'Could not load the clients',
             contacts: 'Could not load the contacts', quotes: 'Could not load the quotes', awaiting: 'Could not load the quotes', pipeline: 'Could not load the pipeline',
-            company: 'Could not load this client', deal: 'Could not load this deal', quote: 'Could not load this quote', report: 'Could not load the report', users: 'Could not load the users', setup: 'Could not load the settings',
+            company: 'Could not load this client', products: 'Could not load the price list', deal: 'Could not load this deal', quote: 'Could not load this quote', report: 'Could not load the report', users: 'Could not load the users', setup: 'Could not load the settings',
         },
     },
     empty: {
         companies: 'No clients yet. Add the first one.', contacts: 'No contacts yet. Add the people you talk to.', quotes: 'No quotes yet. Make the first offer.',
+        products: 'The price list is empty.',
         awaiting: 'No quote is waiting for you.', filtered: 'Nothing matches. Try another search or filter.',
     },
 
@@ -94,6 +95,16 @@ export default {
         typeHint: 'A lead becomes a customer when it wins its first deal.', ownerHint: 'A new owner also takes over the open deals and follow-ups.',
         choose: 'Choose a client', back: 'Back to clients', details: 'Details', deals: 'Deals', noDeals: 'No deals yet. Start the first one.', added: 'Added',
     },
+    products: {
+        subtitle: 'What you sell and for how much. Pick from it while writing a quote.', new: 'New product', editTitle: 'Edit {name}', search: 'Search products…',
+        saved: '{name} saved.', deleted: '{name} deleted.', priceHint: 'Quotes that exist keep their price.', deleteTitle: 'Delete product?', deleteText: '{name} leaves the price list. Quotes that exist stay as they are.',
+    },
+    import: {
+        title: 'Import from Excel', hint: 'Save your Excel sheet as CSV. The first line names the columns, and only “Name” is required. Nothing is saved before you confirm.',
+        choose: 'Choose file', another: 'Another file', template: 'Download an empty sheet', line: 'Line', new: 'New',
+        result: '{good}, {bad}', good: { one: '{n} new client', other: '{n} new clients' }, bad: { one: '{n} line skipped', other: '{n} lines skipped' },
+        save: { one: 'Add {n} client', other: 'Add {n} clients' }, saved: { one: '{n} client added.', other: '{n} clients added.' },
+    },
     contacts: {
         subtitle: 'The people you talk to at each client.', new: 'New contact', newAt: 'New contact at {name}', add: 'Add contact', editTitle: 'Edit {name}',
         search: 'Name, email, phone, client…', searchLabel: 'Search contacts', created: '{name} added.', updated: '{name} updated.', deleted: '{name} deleted.',
@@ -111,6 +122,7 @@ export default {
     },
 
     quotes: {
+        copy: 'Copy', addProduct: 'Add from the price list…',
         subtitle: 'Offers from draft to signature. A discount above your limit needs a manager’s approval.', new: 'New quote', editTitle: 'Edit {number}',
         all: 'All quotes', awaiting: 'Awaiting my approval', search: 'Number, client, deal…', searchLabel: 'Search quotes', allStatuses: 'All statuses', expired: 'Expired',
         back: 'Back to quotes', items: 'Items', item: 'Item {index}: {field}', addItem: 'Add item', removeItem: 'Remove item {index}', notesHint: 'Printed on the PDF.',

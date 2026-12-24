@@ -106,6 +106,8 @@ return [
         'items.*.description' => 'البيان',
         'items.*.quantity' => 'الكمية',
         'items.*.unit_price' => 'سعر الوحدة',
+        'unit_price' => 'سعر الوحدة',
+        'csv' => 'الملف',
         'reason' => 'السبب',
         'password' => 'كلمة المرور',
         'role' => 'الدور',

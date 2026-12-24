@@ -65,6 +65,8 @@ Deleting a stage or type that is in use needs `?move_to={key}` for its records, 
 - `GET /companies/{id}` → Company plus `contacts: Contact[]`, `deals: Deal[]`
 - `POST /companies` · `PUT /companies/{id}` `{ name, type, industry?, email?, phone?, website?, city?, notes?, owner_id? }` (owner defaults to you; omitted optional fields on PUT keep their value)
 - `DELETE /companies/{id}` → 204; 409 if it has deals
+- `POST /companies/import/preview` `{ csv }` (the text of the file) → `{ data: [{ line, data, problem: string|null }] }`, saves nothing. The first line names the columns in English or Arabic, only the name is required, up to 1000 clients. A client counts as known when one of yours has the same name, email or phone.
+- `POST /companies/import` `{ csv }` → 201 `{ data: { added } }`: the lines without a problem, as leads owned by you
 
 `Company = { id, name, type: key, industry, email, phone, website, city, notes, owner: UserRef, contacts_count, open_deals_count, open_deals_value, custom, created_at }`
 
@@ -103,6 +105,7 @@ The stages come from the setup. A new installation starts with, in order and wit
 
 Life cycle: `draft → approved → sent → accepted | declined`, with `pending_approval` in between when the discount is above the submitter's limit.
 
+- `GET /products?search=&page=` → `{ id, name, unit_price }`, the price list for quote items · admins: `POST /products`, `PUT /products/{id}` `{ name, unit_price }`, `DELETE /products/{id}`. Quotes copy the name and price, so they never change afterwards.
 - `GET /quotes?status=&deal_id=&search=&awaiting_me=1&page=` (`awaiting_me`: pending quotes you may approve)
 - `GET /quotes/{id}` → Quote with `items`
 - `POST /quotes` `{ deal_id, discount_percent?, tax_percent?, valid_until?, notes?, items: [{ description, quantity (integer ≥ 1), unit_price }] }` → 201 draft (409 if the deal is closed)

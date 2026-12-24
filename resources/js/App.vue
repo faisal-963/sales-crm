@@ -23,6 +23,7 @@ const sections = computed(() => {
         link('/companies', t('nav.companies')),
         link('/contacts', t('nav.contacts')),
         link('/quotes', t('nav.quotes')),
+        link('/products', t('nav.products')),
         link('/activities', t('nav.activities'), activityCounts.overdue),
     ];
     const management = [];
@@ -43,6 +44,7 @@ const commands = computed(() => {
         go(t('companies.new'), '/companies?new=1', t('kinds.action')),
         go(t('contacts.new'), '/contacts?new=1', t('kinds.action')),
     ];
+    if (auth.can('customize')) actions.push(go(t('products.new'), '/products?new=1', t('kinds.action')));
     if (auth.can('manage_users')) actions.push(go(t('users.new'), '/users?new=1', t('kinds.action')));
     const pages = sections.value.flatMap((section) => section.links).map((link) => go(link.label, link.to, t('kinds.page')));
 

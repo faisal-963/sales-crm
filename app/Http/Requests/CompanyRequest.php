@@ -14,17 +14,21 @@ class CompanyRequest extends FormRequest
 {
     use ValidatesCustomFields;
 
+    /** Also used by the CSV import. */
+    public const DETAILS = [
+        'name' => ['required', 'string', 'max:255'],
+        'industry' => ['nullable', 'string', 'max:100'],
+        'email' => ['nullable', 'email', 'max:255'],
+        'phone' => ['nullable', 'string', 'max:50'],
+        'website' => ['nullable', 'url:http,https', 'max:255'],
+        'city' => ['nullable', 'string', 'max:100'],
+        'notes' => ['nullable', 'string', 'max:5000'],
+    ];
+
     public function rules(): array
     {
-        return [
-            'name' => ['required', 'string', 'max:255'],
+        return self::DETAILS + [
             'type' => ['required', Rule::in(app(Setup::class)->choices(Choice::COMPANY_TYPES)->pluck('key'))],
-            'industry' => ['nullable', 'string', 'max:100'],
-            'email' => ['nullable', 'email', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:50'],
-            'website' => ['nullable', 'url:http,https', 'max:255'],
-            'city' => ['nullable', 'string', 'max:100'],
-            'notes' => ['nullable', 'string', 'max:5000'],
             'owner_id' => ['sometimes', 'required', 'integer', $this->assignableOwner()],
         ] + $this->customRules(Company::ENTITY, $this->route('company'));
     }

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Company;
 use App\Models\Deal;
+use App\Models\Product;
 use App\Models\User;
 use App\Services\Deals\DealService;
 use App\Services\Quotes\QuoteService;
@@ -17,6 +18,22 @@ use Illuminate\Support\Carbon;
  */
 class DatabaseSeeder extends Seeder
 {
+    /** The price list, in cents. */
+    private const PRODUCTS = [
+        'Reception desk, curved' => 480000,
+        'Waiting chair' => 21500,
+        'Office desk, 160 cm' => 34000,
+        'Meeting table, 8 seats' => 92000,
+        'Filing cabinet' => 18500,
+        'Shelf unit, 5 levels' => 14500,
+        'Terrace table' => 32000,
+        'Outdoor armchair' => 11500,
+        'Parasol, 3 m' => 28000,
+        'Modular office unit' => 720000,
+        'Delivery and assembly' => 65000,
+        'Installation' => 95000,
+    ];
+
     private DealService $deals;
 
     private QuoteService $quotes;
@@ -30,6 +47,10 @@ class DatabaseSeeder extends Seeder
 
         $this->deals = $deals;
         $this->quotes = $quotes;
+
+        foreach (self::PRODUCTS as $name => $price) {
+            Product::create(['name' => $name, 'unit_price' => $price]);
+        }
 
         // One account per role; every password is "password".
         $admin = $this->user('Demo Admin', 'admin@example.com', 'admin');

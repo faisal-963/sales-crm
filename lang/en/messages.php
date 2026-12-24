@@ -11,6 +11,9 @@ return [
     ],
 
     'companies' => [
+        'import_no_name' => 'The file needs a column called “Name” in its first line.',
+        'import_too_long' => 'The file has more than :max clients. Split it into smaller files.',
+        'import_duplicate' => 'Already in your clients, or twice in the file.',
         'has_deals' => ':name has deals and cannot be deleted.',
         'owner' => 'You cannot assign this owner.',
     ],
